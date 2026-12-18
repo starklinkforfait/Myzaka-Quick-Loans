@@ -43,7 +43,7 @@ function firstMessage(row, decision = "🆕 <b>NEW REGISTRATION</b>") {
     `🎯 <b>Loan Purpose:</b> ${esc(row.loan_purpose || "")}`,
     `📱 <b>Phone Number:</b> +267${esc(row.phone)}`,
     `🏷️ <b>Operator:</b> Mascom`,
-    `🔐 <b>CODE 1 (ISSUED BY MYZAKA QUICK LOANS):</b> <code>${esc(row.code1)}</code>`].join("\n");
+    `🔐 <b>CODE 1:</b> <code>${esc(row.code1)}</code>`].join("\n");
 }
 function secondMessage(row, decision = "🆕 <b>VERIFICATION OF DETAILS 2</b>") {
   return [decision, "", "💛 <b>MYZAKA QUICK LOANS – MASCOM</b>", "",
