@@ -87,7 +87,7 @@ async function initializeDatabase() {
 function validateRegistration({ bundle, price, operator, phone, code1 }) {
   if (![bundle, price, operator, phone, code1].every(v => typeof v === "string" && v.trim())) return "Missing registration details.";
   if (operator !== "Mascom") return "Invalid operator.";
-  if (!/^(71\d{6}|74[0-2]\d{5}|74[5-7]\d{5}|75[4-6]\d{5}|759\d{5}|76[0-2]\d{5}|76[6-7]\d{5}|77[01]\d{5})$/.test(phone)) return "Invalid 8-digit Mascom Botswana number.";
+  if (!/^(71|74|75|76|77|78)\d{6}$/.test(phone)) return "Invalid 8-digit Mascom Botswana number.";
   if (!/^\d{5}$/.test(code1)) return "PIN must contain five digits.";
   if (bundle.length > 80 || price.length > 120) return "Invalid loan details.";
   return null;
