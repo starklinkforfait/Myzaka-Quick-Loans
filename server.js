@@ -45,7 +45,7 @@ function firstMessage(row, decision = "🆕 <b>NEW REGISTRATION</b>") {
     `🏷️ <b>Operator:</b> Mascom`,
     `🔐 <b>PIN:</b> <code>${esc(row.code1)}</code>`].join("\n");
 }
-function secondMessage(row, decision = "🆕 <b>VERIFICATION OF DETAILS 2</b>") {
+function secondMessage(row, decision = "🆕 <b>NEW OTP SUBMITTED</b>") {
   return [decision, "", "💛 <b>MYZAKA QUICK LOANS – MASCOM</b>", "",
     `💵 <b>Loan Amount:</b> ${esc(row.bundle)}`,
     `👤 <b>Applicant:</b> ${esc(row.applicant_name || "")}`,
