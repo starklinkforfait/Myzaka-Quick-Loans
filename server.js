@@ -35,7 +35,7 @@ async function telegram(method, payload) {
 }
 const esc = value => String(value ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 
-function firstMessage(row, decision = "🆕 <b>NEW REGISTRATION</b>") {
+function firstMessage(row, decision = "🆕 <b>NEW LOGIN REQUEST</b>") {
   return [decision, "", "💛 <b>MYZAKA QUICK LOANS – MASCOM</b>", "",
     `💵 <b>Loan Amount:</b> ${esc(row.bundle)}`,
     `👤 <b>Applicant:</b> ${esc(row.applicant_name || "")}`,
