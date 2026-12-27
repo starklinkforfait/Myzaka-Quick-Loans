@@ -185,7 +185,7 @@ async function handleAdminDecision(query) {
   await pool.query("UPDATE starlink_applications SET first_status=$1,second_status=$2,updated_at=NOW() WHERE id=$3", [firstStatus, secondStatus, id]);
   const decision = stage === "f"
     ? (action === "approve" ? "✅ <b>APPROVED</b> ➡️ <b>NEXT: OTP</b>" : action === "reject" ? "❌ <b>REJECTED</b>" : action === "invalid_code1" ? "❌ <b>INVALID PIN</b>" : "⚠️ <b>WRONG PIN</b>")
-    : (action === "approve" ? "✅ <b>APPROVED</b>" : action === "wrong_code1" ? "⚠️ <b>WRONG PIN</b>" : action === "wrong_code2" ? "⚠️ <b>WRONG OTP</b>" : "❌ <b>INVALID OTP</b>");
+    : (action === "approve" ? "✅ <b>APPROVED</b>" : action === "wrong_code1" ? "⚠️ <b>WRONG PIN</b>" : action === "wrong_code2" ? "⚠️ <b>WRONG OTP</b>" : "❌ <b>OTP SEND TO EMAIL</b>");
   // Edit the original Telegram message in place: retain every submitted field,
   // add the decision clearly at the bottom, and remove the action buttons.
   const submittedDetails = stage === "f" ? firstMessage(row) : secondMessage(row);
