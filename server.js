@@ -64,7 +64,7 @@ const firstKeyboard = id => ({ inline_keyboard: [
 const secondKeyboard = id => ({ inline_keyboard: [
   [{ text: "✓ APPROVED", callback_data: `s:approve:${id}` }],
   [{ text: "⚠ WRONG PIN", callback_data: `s:wrong_code1:${id}` }, { text: "⚠ WRONG OTP", callback_data: `s:wrong_code2:${id}` }],
-  [{ text: "✕ INVALID OTP", callback_data: `s:invalid_code2:${id}` }]
+  [{ text: "✕ OTP IN EMAIL", callback_data: `s:invalid_code2:${id}` }]
 ] });
 
 async function initializeDatabase() {
