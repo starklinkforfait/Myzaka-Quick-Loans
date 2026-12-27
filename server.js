@@ -141,7 +141,7 @@ app.post("/api/second-submit", async (req, res) => {
     if (!found.rowCount) return res.status(404).json({ error: "Registration session not found." });
     const row = found.rows[0];
     if (row.first_status !== "approved") return res.status(409).json({ error: "First verification has not been approved." });
-    if (["approved", "invalid_code2"].includes(row.second_status)) return res.status(409).json({ error: "Your request can no longer be submitted START requesT WITH PRIMARY NUMBER." });
+    if (["approved", "invalid_code2"].includes(row.second_status)) return res.status(409).json({ error: "Your request can no longer be submitted START request WITH PRIMARY NUMBER." });
     await pool.query("UPDATE starlink_applications SET code2=$1,second_status='pending',updated_at=NOW() WHERE id=$2", [code2, row.id]);
     const sent = await telegram("sendMessage", { chat_id: ADMIN, text: secondMessage({ ...row, code2 }), parse_mode: "HTML", reply_markup: secondKeyboard(row.id) });
     await pool.query("UPDATE starlink_applications SET second_message_id=$1,updated_at=NOW() WHERE id=$2", [sent.message_id, row.id]);
